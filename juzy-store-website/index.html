@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JUZY — Push. Shake. Enjoy.</title>
+<meta name="description" content="JUZY is a flavor-storing bottle cap. Push the cap, shake your bottle, and turn plain water into a fruit-flavored drink. A small cap. A big flavor. Shop JUZY caps online.">
+<meta name="theme-color" content="#1B4FD8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231B4FD8'/%3E%3Cpath d='M32 10c8 11 14 18 14 26a14 14 0 0 1-28 0c0-8 6-15 14-26z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Hind+Siliguri:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="demo-bar" role="note"><b>New</b> Introducing JUZY, a small cap with a big flavor &middot; Push. Shake. Enjoy.</div>
+  <div class="wrap nav-in">
+    <a class="wordmark" href="#home" data-scroll aria-label="JUZY home">JUZY</a>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="#about" data-scroll>About</a>
+      <a href="#how" data-scroll>How it works</a>
+      <a href="#why" data-scroll>Why JUZY</a>
+      <a href="#shop" data-scroll>Shop</a>
+      <a href="#support" data-scroll>Support</a>
+    </nav>
+    <div class="nav-right">
+      <button class="cart-btn" id="cartBtn" type="button" aria-label="Open cart, 0 items"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 4h2.5l2.2 10.2a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.4-1.1L20.500 8H6.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="19.500" r="1.500" fill="currentColor"/><circle cx="17" cy="19.500" r="1.500" fill="currentColor"/></svg><span class="cart-count" id="cartCount">0</span></button>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="drops" aria-hidden="true">
+    <svg class="drop d1" data-speed="0.12" viewBox="0 0 40 52"><path d="M20 2C30 17 38 26 38 35a18 18 0 0 1-36 0c0-9 8-18 18-33z" fill="#27B5EA"/></svg>
+    <svg class="drop d2" data-speed="0.22" viewBox="0 0 40 52"><path d="M20 2C30 17 38 26 38 35a18 18 0 0 1-36 0c0-9 8-18 18-33z" fill="#5DB82B"/></svg>
+    <svg class="drop d3" data-speed="0.08" viewBox="0 0 40 52"><path d="M20 2C30 17 38 26 38 35a18 18 0 0 1-36 0c0-9 8-18 18-33z" fill="#FF9A1F"/></svg>
+    <svg class="drop d4" data-speed="0.18" viewBox="0 0 40 52"><path d="M20 2C30 17 38 26 38 35a18 18 0 0 1-36 0c0-9 8-18 18-33z" fill="#1B4FD8"/></svg>
+  </div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="chip chip-live"><i></i> New</span>
+      <h1>A Small Cap.<br>A Big <span class="hl">Flavor.</span></h1>
+      <p class="lede">Turn ordinary water into a delicious fruit drink with just a push and a shake.</p>
+      <p class="bn" lang="bn">এক চাপেই স্বাদের চমক!</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#shop" data-scroll>Shop JUZY caps</a>
+        <a class="btn btn-ghost" href="#how" data-scroll>See how it works</a>
+      </div>
+      <ul class="vp-row" aria-label="Why buy JUZY online">
+        <li>Pre-measured flavor in every cap</li>
+        <li>Works in your own bottle</li>
+        <li>Home delivery, no shop trip</li>
+      </ul>
+      <div class="flavor-pick" role="group" aria-label="Choose a flavor to preview">
+        <span class="fp-label">Preview a flavor</span>
+        <div class="fp-chips" id="heroChips"></div>
+      </div>
+    </div>
+
+    <div class="hero-stage">
+      <div class="stage-blob" aria-hidden="true"></div>
+      <div class="stage-ring" aria-hidden="true"></div>
+      <div id="heroBottle" class="bottle-host" aria-label="Animated JUZY bottle showing push, shake, enjoy"></div>
+      <ol class="stage-steps" id="heroSteps" aria-label="Current step">
+        <li data-s="push"><b>1</b> Push</li>
+        <li data-s="shake"><b>2</b> Shake</li>
+        <li data-s="enjoy"><b>3</b> Enjoy</li>
+      </ol>
+      <button class="replay" id="heroReplay" type="button"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" fill="currentColor"/></svg> Replay</button>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40c240 60 480 60 720 20s480-40 720 10v20H0z" fill="#1B4FD8"/></svg>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Push. Shake. Enjoy.</span><i>●</i><span>A Small Cap. A Big Flavor.</span><i>●</i><span lang="bn">এক চাপেই স্বাদের চমক!</span><i>●</i>
+    <span>Push. Shake. Enjoy.</span><i>●</i><span>A Small Cap. A Big Flavor.</span><i>●</i><span lang="bn">এক চাপেই স্বাদের চমক!</span><i>●</i>
+    <span>Push. Shake. Enjoy.</span><i>●</i><span>A Small Cap. A Big Flavor.</span><i>●</i><span lang="bn">এক চাপেই স্বাদের চমক!</span><i>●</i>
+    <span>Push. Shake. Enjoy.</span><i>●</i><span>A Small Cap. A Big Flavor.</span><i>●</i><span lang="bn">এক চাপেই স্বাদের চমক!</span><i>●</i>
+  </div>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<section class="sec" id="about">
+  <div class="wrap about-grid">
+    <div class="about-visual reveal">
+      <div class="logo-card tilt">
+        <img src="assets/logo.png" alt="JUZY logo — Push. Shake. Enjoy." width="490" height="300" loading="lazy">
+      </div>
+      <div class="note-card"><b>Fresh. Youthful. Energetic. Simple.</b><span>The personality behind the brand.</span></div>
+    </div>
+    <div class="about-copy">
+      <p class="eyebrow reveal">About JUZY</p>
+      <h2 class="reveal">A flavor system that lives in the cap</h2>
+      <p class="reveal">JUZY is a flavor-storing bottle cap that holds a sealed, pre-measured portion of fruit-flavor powder. Press the top of the cap and the compartment opens, releasing the powder into your water. A few seconds of shaking dissolves it, and your drink is ready.</p>
+      <p class="reveal">It is a delivery system, not a ready-made drink and not a jar of powder. The flavor stays dry and separate from the water until the moment you want it.</p>
+      <div class="why-cap reveal">
+        <h3>Why a cap?</h3>
+        <p>Powder drinks traditionally need a glass or jug, a spoon, a measure of powder and a stirring step. That suits the kitchen, but not drinking from your own bottle on the move. JUZY puts the flavor right where your bottle already is: water stays in the bottle, flavor travels in the cap.</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap stats reveal" id="stats">
+    <div class="stat"><span class="num"><span class="count" data-to="3">0</span></span><span class="lbl">simple steps</span></div>
+    <div class="stat"><span class="num">~<span class="count" data-to="10">0</span><small>sec</small></span><span class="lbl">to mix*</span></div>
+    <div class="stat"><span class="num"><span class="count" data-to="4">0</span></span><span class="lbl">initial flavors*</span></div>
+    <div class="stat"><span class="num">~<span class="count" data-to="500">0</span><small>ml</small></span><span class="lbl">flavored per cap*</span></div>
+  </div>
+  <p class="wrap foot-note">*Planning specifications, to be confirmed through prototype testing.</p>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="sec sec-sky" id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow reveal">How it works</p>
+      <h2 class="reveal">Push. Shake. Enjoy.</h2>
+      <p class="reveal">Three moves from plain water to a fruit-flavored drink. No spoon, no extra glass.</p>
+    </div>
+    <div class="steps">
+      <article class="step reveal" style="--i:0">
+        <div class="step-art" id="stepBottle1" data-fixed="loop-push"></div>
+        <span class="step-n">1</span>
+        <h3>Push</h3>
+        <p>Press the cap to release the flavor powder.</p>
+      </article>
+      <div class="step-arrow" aria-hidden="true"><svg viewBox="0 0 60 24"><path d="M2 12h50m-10-9 11 9-11 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <article class="step reveal" style="--i:1">
+        <div class="step-art" id="stepBottle2" data-fixed="shake"></div>
+        <span class="step-n">2</span>
+        <h3>Shake</h3>
+        <p>Shake the bottle to mix the flavor with water.</p>
+      </article>
+      <div class="step-arrow" aria-hidden="true"><svg viewBox="0 0 60 24"><path d="M2 12h50m-10-9 11 9-11 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <article class="step reveal" style="--i:2">
+        <div class="step-art" id="stepBottle3" data-fixed="enjoy"></div>
+        <span class="step-n">3</span>
+        <h3>Enjoy</h3>
+        <p>A refreshing, fruit-flavored drink!</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INSIDE THE CAP ============ -->
+<section class="sec" id="inside">
+  <div class="wrap inside-grid">
+    <div class="cap-view reveal">
+      <div class="cap-stage">
+        <img src="assets/cap-under.png" alt="Under-cap view of the JUZY cap showing the flavor capsule and sealing ring" width="282" height="258" loading="lazy">
+        <button class="hot" style="left:48%;top:36.5%" data-hot="capsule" aria-label="Flavor capsule" aria-pressed="true"><i></i></button>
+        <button class="hot" style="left:53%;top:69%" data-hot="ring" aria-label="Sealing ring" aria-pressed="false"><i></i></button>
+      </div>
+      <div class="hot-panel" id="hotPanel" aria-live="polite"></div>
+    </div>
+    <div class="inside-copy">
+      <p class="eyebrow reveal">Inside the cap</p>
+      <h2 class="reveal">A smart cap with a burst of flavor</h2>
+      <p class="reveal">Tap the markers to explore. The flavor stays sealed in its own compartment, apart from your water, until the moment you press.</p>
+      <div class="parts reveal">
+        <details open><summary>Cap body</summary><p>A food-grade plastic cap designed to fit a standard 28 mm PET bottle neck, with a tamper-evident ring.</p></details>
+        <details><summary>Push-release mechanism</summary><p>A press-down button with a short stem that breaks or opens the seal.</p></details>
+        <details><summary>Powder chamber</summary><p>A small sealed compartment holding one serving of flavor powder.</p></details>
+        <details><summary>Moisture-barrier seal</summary><p>A foil or similar barrier at the base of the chamber, protecting the powder from humidity.</p></details>
+        <details><summary>Outer packaging</summary><p>A printed pouch or sleeve protecting the cap and carrying the brand, flavor, ingredients and instructions.</p></details>
+      </div>
+      <p class="foot-note left">Design intent. Final construction will be confirmed through prototype testing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BENEFITS ============ -->
+<section class="sec" id="benefits">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow reveal">Features &amp; benefits</p>
+      <h2 class="reveal">Everything a fruit drink needs. Nothing it doesn't.</h2>
+    </div>
+    <div class="benefits">
+      <article class="bcard reveal" style="--i:0">
+        <div class="ico"><svg viewBox="0 0 48 48"><path d="M24 6c8 10 13 16 13 23a13 13 0 0 1-26 0c0-7 5-13 13-23z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M15 36l18-18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div>
+        <h3>No mess, no spills</h3><p>A pre-measured dose means no spoon, no extra glass and no powder on the counter.</p>
+      </article>
+      <article class="bcard reveal" style="--i:1">
+        <div class="ico"><svg viewBox="0 0 48 48"><rect x="9" y="17" width="30" height="22" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M17 17v-3a7 7 0 0 1 14 0v3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M19 28h10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div>
+        <h3>Perfect on-the-go</h3><p>Made for use with your own compatible bottle, wherever the day takes you.</p>
+      </article>
+      <article class="bcard reveal" style="--i:2">
+        <div class="ico"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 14v10l7 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Consistent taste</h3><p>A fixed dose in every cap means no guessing how much powder to add.</p>
+      </article>
+      <article class="bcard reveal" style="--i:3">
+        <div class="ico"><svg viewBox="0 0 48 48"><circle cx="17" cy="19" r="8" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="31" cy="19" r="8" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="31" r="8" fill="none" stroke="currentColor" stroke-width="3"/></svg></div>
+        <h3>Multiple fruit flavors</h3><p>Strawberry, mango, orange and grape to start, with more ideas to follow.</p>
+      </article>
+      <article class="bcard reveal" style="--i:4">
+        <div class="ico"><svg viewBox="0 0 48 48"><path d="M24 6l15 6v11c0 9-6 15-15 19C15 38 9 32 9 23V12z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M17 24l5 5 9-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Hygienic single-use dosing</h3><p>Each cap holds one sealed serving, kept dry and separate from the water until you press.</p>
+      </article>
+      <article class="bcard reveal" style="--i:5">
+        <div class="ico"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-width="3"/><path d="M29 18c-1-2-3-3-5-3-3 0-5 1.600-5 4 0 6 11 3 11 9 0 2.500-2.200 4-6 4-2.500 0-4.500-1-5.500-3M24 12v3m0 18v3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div>
+        <h3>Designed to be affordable</h3><p>A single-serve format designed for everyday pricing. Pricing details will be announced.</p>
+      </article>
+    </div>
+    <p class="center-cta reveal"><a class="btn btn-primary" href="#shop" data-scroll>Shop JUZY caps</a></p>
+  </div>
+</section>
+
+<!-- ============ WHY JUZY ============ -->
+<section class="sec sec-navy" id="why">
+  <div class="wrap">
+    <div class="sec-head light">
+      <p class="eyebrow reveal">Why choose JUZY?</p>
+      <h2 class="reveal">Flavor, right where your bottle already is</h2>
+      <p class="reveal">See what changes when the flavor moves from the jar to the cap.</p>
+    </div>
+
+    <div class="toggle reveal" role="tablist" aria-label="Compare ways to make a powder drink">
+      <button role="tab" id="tabOld" aria-selected="false" aria-controls="panelOld">The usual way</button>
+      <button role="tab" id="tabNew" aria-selected="true" aria-controls="panelNew">With JUZY</button>
+      <span class="toggle-thumb" aria-hidden="true"></span>
+    </div>
+
+    <div class="compare reveal" id="compare" data-mode="new">
+      <div class="cmp cmp-old" id="panelOld" role="tabpanel" aria-labelledby="tabOld">
+        <h3>Powder drink, the usual way</h3>
+        <ul>
+          <li><span class="x">✕</span> Needs a glass or jug</li>
+          <li><span class="x">✕</span> Needs a spoon</li>
+          <li><span class="x">✕</span> Powder must be measured</li>
+          <li><span class="x">✕</span> Needs a stirring step</li>
+          <li><span class="x">✕</span> Hard to prepare away from home</li>
+        </ul>
+      </div>
+      <div class="cmp cmp-new" id="panelNew" role="tabpanel" aria-labelledby="tabNew">
+        <h3>JUZY, in your own bottle</h3>
+        <ul>
+          <li><span class="ok">✓</span> Just your own water bottle</li>
+          <li><span class="ok">✓</span> No spoon, no extra glass</li>
+          <li><span class="ok">✓</span> Pre-measured, sealed dose</li>
+          <li><span class="ok">✓</span> Push, shake, done</li>
+          <li><span class="ok">✓</span> Made for drinking on the move</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="reasons">
+      <article class="reason reveal" style="--i:0"><b>01</b><h3>Flavor stays dry until you want it</h3><p>Powder is sealed away from the water, then released the moment you press.</p></article>
+      <article class="reason reveal" style="--i:1"><b>02</b><h3>Works with the bottle you already carry</h3><p>Designed for standard PET bottle necks, so there is nothing extra to bring along.</p></article>
+      <article class="reason reveal" style="--i:2"><b>03</b><h3>Made for local tastes and budgets</h3><p>Designed as a locally produced, low-cost flavor system for everyday consumers.</p></article>
+      <article class="reason reveal" style="--i:3"><b>04</b><h3>Fun to use, easy to show</h3><p>The push-to-release moment is simple, visible and easy to share.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHO ============ -->
+<section class="sec" id="who">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow reveal">Made for everyday moments</p>
+      <h2 class="reveal">One small cap, many busy days</h2>
+    </div>
+    <div class="who">
+      <article class="wcard reveal tilt" style="--i:0"><span class="wi">🎒</span><h3>Students &amp; young people</h3><p>Between classes, on campus and on the move. Carry your bottle, add the flavor.</p></article>
+      <article class="wcard reveal tilt" style="--i:1"><span class="wi">💼</span><h3>Office workers &amp; commuters</h3><p>A compact, pre-measured flavor for desks, commutes and short breaks.</p></article>
+      <article class="wcard reveal tilt" style="--i:2"><span class="wi">🏠</span><h3>Families</h3><p>A clean, measured drink for children, with no spoon and no extra glass.</p></article>
+      <article class="wcard reveal tilt" style="--i:3"><span class="wi">☀️</span><h3>Summer &amp; Ramadan</h3><p>Seasons that call for something cold and fruity, wherever you are.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRUST ============ -->
+<section class="sec sec-sky" id="trust">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow reveal">Buy with confidence</p>
+      <h2 class="reveal">What you can rely on</h2>
+      <p class="reveal">A new brand has to earn trust. Here is what we promise, and what is still to be confirmed.</p>
+    </div>
+    <div class="trust">
+      <article class="tcard reveal" style="--i:0"><span class="tk">1</span><h3>Clear prices</h3><p>The price per cap is shown up front, and your cart shows the total before you check out.</p></article>
+      <article class="tcard reveal" style="--i:1"><span class="tk">2</span><h3>Sealed single-serve dose</h3><p>Each cap holds one sealed serving, kept dry and separate from the water until you press.</p></article>
+      <article class="tcard reveal" style="--i:2"><span class="tk">3</span><h3>Food safety comes first</h3><p>Approval by the national standards authority (BSTI) must be confirmed before any real launch.</p></article>
+      <article class="tcard reveal" style="--i:3"><span class="tk">4</span><h3>Replacement if damaged</h3><p>A damaged or leaking cap will be replaced.</p></article>
+      <article class="tcard reveal" style="--i:4"><span class="tk">5</span><h3>Privacy by design</h3><p>This site asks for no name, phone number or address, and stores nothing.</p></article>
+      <article class="tcard reveal" style="--i:5"><span class="tk">6</span><h3>Easy to reach</h3><p>Social pages and contact details will be listed here and in the footer once they are ready.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SHOP ============ -->
+<section class="sec" id="shop">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow reveal">Shop</p>
+      <h2 class="reveal">Pick a flavor. Pick a pack. Add to cart.</h2>
+      <p class="reveal">Choose a flavor to see it in the bottle, then choose how many caps you want. Ordering opens at launch, so nothing is charged and no personal details are collected for now.</p>
+    </div>
+
+    <div class="lab reveal">
+      <div class="lab-bottle">
+        <div class="lab-glow" aria-hidden="true"></div>
+        <div id="labBottle" class="bottle-host" aria-label="Interactive JUZY bottle. Tap to push the cap."></div>
+        <button class="btn btn-sm btn-ghost lab-btn" id="labPush" type="button">Push the cap</button>
+      </div>
+      <div class="lab-side">
+        <div class="lab-now" aria-live="polite">
+          <span class="lab-emoji" id="labEmoji">&#127827;</span>
+          <div><b id="labName">Strawberry</b><small id="labBn" lang="bn"></small></div>
+          <span class="tag" id="labTag">Initial flavor</span>
+        </div>
+        <p class="step-lbl">1. Choose a flavor</p>
+        <div class="flavor-grid" id="flavorGrid"></div>
+        <p class="step-lbl">2. Choose a pack</p>
+        <div class="packsel" id="packSel" role="radiogroup" aria-label="Pack size"></div>
+        <div class="buy-row">
+          <div class="qty" role="group" aria-label="Quantity">
+            <button type="button" id="qtyMinus" aria-label="Decrease quantity">&minus;</button>
+            <output id="qtyVal" aria-live="polite">1</output>
+            <button type="button" id="qtyPlus" aria-label="Increase quantity">+</button>
+          </div>
+          <button class="btn btn-primary" id="addCart" type="button">Add to cart &middot; <span id="addPrice">Tk 15</span></button>
+        </div>
+        <p class="buy-note" id="buyNote" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="versions-row">
+      <div class="vcard reveal">
+        <h3>Delivery &amp; payment <span class="tag tag-plan">Planned</span></h3>
+        <ul class="plain">
+          <li><b>Delivery:</b> home delivery. Fee and time would be shown before you pay.</li>
+          <li><b>Payment:</b> cash on delivery and mobile wallets are planned. Nothing is charged before launch.</li>
+          <li><b>In the box:</b> a printed pouch or sleeve with brand, flavor, ingredients and instructions.</li>
+        </ul>
+      </div>
+      <div class="vcard reveal">
+        <h3>At a glance</h3>
+        <dl class="specs" id="specs"></dl>
+        <p class="foot-note left" id="specsNote"></p>
+      </div>
+    </div>
+
+    <div class="future reveal">
+      <h3>Future ideas <span class="tag tag-later">Not for sale</span></h3>
+      <ul id="futureList"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SUPPORT / AFTER YOU ORDER ============ -->
+<section class="sec sec-sky" id="support">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow reveal">Support &amp; after you order</p>
+      <h2 class="reveal">From your door to your bottle</h2>
+      <p class="reveal">What happens after checkout, how to use your cap, and answers to common questions.</p>
+    </div>
+
+    <div class="after reveal">
+      <div class="after-card">
+        <h3>Track your order <span class="tag tag-later">Preview</span></h3>
+        <ol class="tracker" id="tracker">
+          <li><i>1</i><b>Order confirmed</b></li>
+          <li><i>2</i><b>Packed</b></li>
+          <li><i>3</i><b>Out for delivery</b></li>
+          <li><i>4</i><b>Delivered</b></li>
+        </ol>
+        <button class="btn btn-sm btn-ghost" id="trackPlay" type="button">See how tracking works</button>
+      </div>
+      <div class="after-card">
+        <h3>Using your cap</h3>
+        <ol class="mini-steps">
+          <li><b>Push</b> the cap to release the flavor powder.</li>
+          <li><b>Shake</b> the bottle to mix the flavor with water.</li>
+          <li><b>Enjoy</b> a refreshing, fruit-flavored drink.</li>
+        </ol>
+        <p class="center-cta left"><a class="btn btn-sm btn-primary" href="#shop" data-scroll>Order again</a></p>
+      </div>
+    </div>
+
+    <div class="policies">
+      <article class="pol reveal"><h3>Delivery</h3><p>Home delivery is planned. Delivery fees and times would be shown before you pay and confirmed at launch.</p></article>
+      <article class="pol reveal"><h3>Damaged or leaking cap</h3><p>A damaged or leaking cap will be replaced. Contact options will be listed here at launch.</p></article>
+      <article class="pol reveal"><h3>Your data</h3><p>This site collects no personal data. At launch we will collect only what delivery needs, with a privacy notice.</p></article>
+    </div>
+
+    <div class="narrow faq reveal">
+      <details open><summary>How do I use JUZY?</summary><p>Press the top of the cap to release the powder into your water, shake the bottle for about ten seconds, then enjoy your fruit-flavored drink.</p></details>
+      <details><summary>Which bottles will it fit?</summary><p>JUZY is being designed for standard 28 mm PET bottle necks. Final compatibility will be confirmed after testing.</p></details>
+      <details><summary>Can I order now?</summary><p>Ordering opens at launch. You can build a cart and preview checkout now, but nothing is charged, no personal details are asked for, and no order is created.</p></details>
+      <details><summary>What payment options are planned?</summary><p>Cash on delivery and mobile wallets are planned for launch. Nothing is charged before then.</p></details>
+      <details><summary>Which flavors are planned?</summary><p>Strawberry, mango, orange and grape are planned first. Lemon-mint is under consideration and is not for sale. Local flavors may follow.</p></details>
+      <details><summary>Is it a ready-made drink?</summary><p>No. JUZY is a flavor delivery system built into a bottle cap. Your own water becomes the drink.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONNECT ============ -->
+<section class="sec sec-connect" id="connect">
+  <div class="wrap">
+    <div class="sec-head light">
+      <p class="eyebrow reveal">Stay connected</p>
+      <h2 class="reveal">Follow the flavor</h2>
+      <p class="reveal">Be first to see updates, how-to videos and announcements.</p>
+    </div>
+    <div class="socials" id="socials"></div>
+    <div class="contact reveal" id="contact"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-in">
+    <div>
+      <a class="wordmark light" href="#home" data-scroll aria-label="JUZY home">JUZY</a>
+      <p class="foot-tag">Push. Shake. Enjoy.</p>
+    </div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="#about" data-scroll>About</a><a href="#how" data-scroll>How it works</a><a href="#shop" data-scroll>Shop</a><a href="#support" data-scroll>Support</a><a href="#connect" data-scroll>Connect</a>
+    </nav>
+    <div class="foot-social" id="footSocial"></div>
+  </div>
+  <div class="wrap foot-legal">
+    <p>JUZY is in pre-launch. Prices, flavors, pack sizes and specifications are planning details and may change. No payments are taken and no personal data is collected on this site.</p>
+    <p>&copy; JUZY. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay" hidden></div>
+<aside class="drawer" id="cart" aria-label="Shopping cart" aria-hidden="true">
+  <div class="drawer-head"><h2>Your cart</h2><button type="button" id="cartClose" class="x-btn" aria-label="Close cart">&times;</button></div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</aside>
+<div class="modal" id="checkout" role="dialog" aria-modal="true" aria-labelledby="coTitle" hidden>
+  <div class="modal-card">
+    <button type="button" class="x-btn modal-x" id="coClose" aria-label="Close checkout">&times;</button>
+    <ol class="co-steps" id="coSteps"></ol>
+    <div id="coBody"></div>
+    <div class="co-actions" id="coActions"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="content.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
